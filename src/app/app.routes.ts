@@ -60,7 +60,7 @@ import {
 import { SeoData } from './services/seo.service';
 
 const img = (file: string) => `assets/images/articles/${file}`;
-const latestMagazineCover = 'assets/images/magazines/vol-7-october-2026.jpg';
+const latestMagazineCover = 'assets/images/magazines/vol-8-november-2026.jpg';
 
 const seo = (description: string, extras: Omit<SeoData, 'description'> = {}): SeoData => ({
   description,
@@ -73,8 +73,8 @@ export const routes: Routes = [
     component: Home,
     title: 'RASA Magazine',
     data: seo(
-      'Rasa is a digital magazine dedicated to the arts, culture, heritage, and the stories that shape our world. Latest issue: Volume 7, October 2026.',
-      { image: latestMagazineCover },
+      'RASA presents रसानुभूति Edition 1, an intimate baithak of Indian classical arts in Mumbai on 10 January 2027. Book tickets, then explore the digital magazine of arts, culture and heritage.',
+      { image: 'assets/images/hero/rasanubhuti-edition-1.jpg' },
     ),
   },
   {
@@ -90,7 +90,7 @@ export const routes: Routes = [
     component: Magazine,
     title: 'Magazine | RASA Magazine',
     data: seo(
-      'Read RASA Magazine Volume 7 — October 2026 — and earlier issues online. Browse editions covering arts, culture, reviews, interviews and guest writing.',
+      'Read RASA Magazine Volume 8 — November 2026 — and earlier issues online. Browse editions covering arts, culture, reviews, interviews and guest writing.',
       { image: latestMagazineCover },
     ),
   },

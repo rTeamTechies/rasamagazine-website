@@ -35,21 +35,42 @@
       </div>
 
       <div class="hero-main">
-        <div class="hero-copy">
-          <img class="rasa-logo" [src]="site.brand.rasaLogo" [alt]="site.siteName" />
-          <p class="tagline display">{{ site.tagline }}</p>
-          <p class="lead">{{ site.home.heroLead }}</p>
-        </div>
+        <a
+          class="hero-banner"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            [src]="site.home.heroBanner.image"
+            [alt]="site.home.heroBanner.alt"
+            width="1024"
+            height="512"
+          />
+        </a>
 
-        <nav class="cta-rail" aria-label="Explore RASA">
-          <a class="cta primary" routerLink="/" fragment="explore">Explore</a>
-          <a class="cta outline" [routerLink]="site.home.partnershipLinkPath">
-            {{ site.home.partnershipHeroLabel }}
+        <div class="hero-actions">
+          @if (site.home.heroBanner.meta) {
+            <p class="hero-event-meta">{{ site.home.heroBanner.meta }}</p>
+          }
+          <a
+            class="cta primary hero-book"
+            [href]="site.home.heroBanner.ctaUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ site.home.heroBanner.ctaLabel }}
           </a>
-          <a class="cta outline" routerLink="/" fragment="feedback">
-            {{ site.home.communityHeroLabel }}
-          </a>
-        </nav>
+
+          <nav class="cta-rail" aria-label="Explore RASA">
+            <a class="cta outline" routerLink="/" fragment="explore">Explore</a>
+            <a class="cta outline" [routerLink]="site.home.partnershipLinkPath">
+              {{ site.home.partnershipHeroLabel }}
+            </a>
+            <a class="cta outline" routerLink="/" fragment="feedback">
+              {{ site.home.communityHeroLabel }}
+            </a>
+          </nav>
+        </div>
       </div>
     </header>
 

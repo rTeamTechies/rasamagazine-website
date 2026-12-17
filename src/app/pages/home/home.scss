@@ -10,7 +10,7 @@
 
   position: relative;
   min-height: 100svh;
-  padding: 1.1rem clamp(1.25rem, 4vw, 3.5rem) 1.5rem;
+  padding: 1.1rem 0 1.5rem;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -216,6 +216,7 @@
   justify-content: space-between;
   align-items: flex-start;
   flex-shrink: 0;
+  padding: 0 clamp(1.25rem, 4vw, 3.5rem);
 }
 
 .identity {
@@ -255,48 +256,78 @@
 
 .hero-main {
   flex: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(230px, 24vw, 310px);
-  gap: clamp(1.75rem, 5vw, 4.5rem);
-  align-items: center;
-  padding: clamp(1rem, 3vw, 2rem) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(0.9rem, 2vw, 1.35rem);
+  padding: clamp(0.75rem, 2vw, 1.2rem) 0 0.5rem;
+  min-width: 0;
 }
 
-.hero-copy {
-  animation: rise 0.85s ease both;
-  text-align: left;
-}
-
-.rasa-logo {
+.hero-banner {
   display: block;
-  width: min(660px, 100%);
-  margin: 0 0 clamp(1.5rem, 5vh, 3.25rem);
-  mix-blend-mode: multiply;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.12));
-}
-
-.tagline {
-  margin: 0 0 1.25rem;
-  font-size: clamp(1.25rem, 2.6vw, 1.9rem);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.lead {
+  width: 100%;
   margin: 0;
-  max-width: 38rem;
-  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
-  line-height: 1.7;
-  color: var(--muted);
+  animation: rise 0.85s ease both;
+  background: #cfe8f5;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: -4px;
+  }
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.75rem, 1.8vw, 1.1rem);
+  width: min(1180px, calc(100% - clamp(2.5rem, 8vw, 7rem)));
+  margin: 0 auto;
+}
+
+.hero-event-meta {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(0.92rem, 1.6vw, 1.15rem);
+  line-height: 1.4;
+  color: var(--charcoal);
+}
+
+.hero-book {
+  width: min(420px, 100%);
+  max-width: 420px;
+  flex: 0 0 auto;
+  min-height: 58px;
+  font-size: 0.92rem;
+  letter-spacing: 0.12em;
+  animation-delay: 0.22s;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  &:active {
+    transform: scale(0.96) translateY(1px);
+  }
 }
 
 .cta-rail {
   display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
 }
 
 // Enter from the right with a soft overshoot; `backwards` keeps the start pose
@@ -404,16 +435,21 @@
   outline-offset: 3px;
 }
 
-.cta:nth-child(1) {
-  animation-delay: 0.28s;
+.cta-rail .cta {
+  flex: 1 1 180px;
+  max-width: 280px;
 }
 
-.cta:nth-child(2) {
-  animation-delay: 0.46s;
+.cta-rail .cta:nth-child(1) {
+  animation-delay: 0.38s;
 }
 
-.cta:nth-child(3) {
-  animation-delay: 0.64s;
+.cta-rail .cta:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.cta-rail .cta:nth-child(3) {
+  animation-delay: 0.62s;
 }
 
 @keyframes cta-enter {
@@ -901,14 +937,12 @@
 }
 
 @media (max-width: 960px) {
-  .hero-main {
-    grid-template-columns: 1fr;
-    align-content: center;
-    gap: clamp(1.5rem, 5vw, 2.5rem);
+  .hero {
+    min-height: 0;
   }
 
-  .cta-rail {
-    width: min(420px, 100%);
+  .hero-main {
+    gap: 1rem;
   }
 
   .cta:hover {
@@ -918,13 +952,29 @@
   .cta:active {
     transform: scale(0.96);
   }
-
-  .rasa-logo {
-    width: min(460px, 92%);
-  }
 }
 
 @media (max-width: 700px) {
+  .hero-bar {
+    padding: 0 1.1rem;
+  }
+
+  .hero-actions {
+    width: calc(100% - 2.2rem);
+    padding-bottom: 0.35rem;
+  }
+
+  .hero-event-meta {
+    font-size: 0.95rem;
+  }
+
+  .hero-book,
+  .cta-rail .cta {
+    flex: 1 1 100%;
+    max-width: none;
+    width: 100%;
+  }
+
   .identity {
     flex-wrap: wrap;
     max-width: 72%;
@@ -932,6 +982,7 @@
 
   .cta-rail {
     width: 100%;
+    flex-direction: column;
   }
 
   .intro-inner {
@@ -965,7 +1016,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .flower,
-  .hero-copy,
+  .hero-banner,
   .cta,
   .cta::before,
   .feedback-portrait,
