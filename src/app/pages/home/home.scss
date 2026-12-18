@@ -645,7 +645,7 @@
   box-shadow: 0 16px 34px rgba(80, 0, 20, 0.2);
   animation: feedbackRise 0.85s var(--feedback-ease) both;
 
-  @for $i from 1 through 13 {
+  @for $i from 1 through 20 {
     &:nth-child(#{$i}) {
       animation-delay: #{0.04s * ($i - 1)};
     }
